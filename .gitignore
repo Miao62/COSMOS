@@ -1,0 +1,27 @@
+# Dependencies and generated applications
+node_modules/
+dist/
+release/
+out/
+src-tauri/target/
+src-tauri/gen/
+
+# Test reports, temporary build files and local state
+test-results/
+playwright-report/
+coverage/
+*.tsbuildinfo
+*.log
+.vite/
+.cache/
+.env
+.env.*
+!.env.example
+*.local
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.pem
+*.pfx
+*.key

@@ -1,0 +1,282 @@
+/* 06–08 share one workbench. Keep plot and inspector labels aligned at compact widths. */
+.sp-lab .sp-nav .al-model:not([aria-pressed="true"]) small {
+  display: none;
+}
+.sp-lab .sp-nav .al-model {
+  min-height: 36px;
+  gap: 10px;
+  padding: 7px;
+}
+.sp-lab .sp-nav .al-model small {
+  font-size: 10.5px;
+  line-height: 1.25;
+  display: block;
+}
+.sp-nav .al-model > span:nth-of-type(2) {
+  min-width: 0;
+}
+.sp-nav section:first-child {
+  margin-bottom: 0;
+}
+.sp-nav .sp-group {
+  color: #91aac4;
+}
+.sp-lab .sp-nav .al-patches {
+  padding-top: 13px;
+}
+.sp-groups > section + section,
+.sp-groups > details,
+.sp-groups > details + section,
+.sp-scroll > section + .sp-groups {
+  border-top: 1px solid var(--line);
+  margin-top: 12px;
+  padding-top: 13px;
+}
+.sp-groups h3 {
+  font:
+    500 12px "Segoe UI",
+    "Microsoft YaHei",
+    sans-serif;
+  letter-spacing: 0.035em;
+  color: #aac3de;
+  margin-bottom: 9px;
+}
+.sp-fold summary {
+  cursor: pointer;
+  user-select: none;
+  color: #a8c2df;
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 22px;
+  list-style: none;
+}
+.sp-fold summary:before {
+  content: "›";
+  display: inline-block;
+  margin-right: 8px;
+  font: 16px/1 "Segoe UI";
+  color: #88a0ba;
+  transform: translateY(1px);
+}
+.sp-fold[open] summary:before {
+  transform: rotate(90deg);
+}
+.sp-fold summary small {
+  font: 10.5px var(--mono);
+  margin-left: 8px;
+  color: #8798ac;
+}
+.sp-fold[open] summary small {
+  display: none;
+}
+.sp-fold summary:hover {
+  color: var(--aqua);
+}
+.sp-groups .sp-slider > div > span {
+  white-space: nowrap;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sp-groups .sp-handoff {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 16px;
+  border-top: 1px solid var(--line);
+  padding: 15px 0 6px;
+  width: 100%;
+  color: #86bbea;
+  font-size: 12px;
+  line-height: 1.55;
+  text-align: left;
+}
+.sp-handoff svg {
+  margin-left: auto;
+  flex: none;
+}
+.sp-groups .sp-handoff:hover {
+  color: var(--aqua);
+}
+.sp-read > button {
+  display:block;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  position: relative;
+  text-align: left;
+  padding: 0;
+  cursor: pointer;
+  align-self: start;
+}
+.sp-read > button:nth-child(-n + 2) b {
+  color: var(--aqua);
+}
+.sp-read > button:hover small:first-child,
+.sp-read > button:focus small:first-child {
+  color: #dce9fe;
+}
+.sp-read > button:hover b,
+.sp-read > button:focus b {
+  text-decoration: underline dotted #83a5c8;
+  text-underline-offset: 4px;
+}
+.sp-read > button:hover small:first-child:after {
+  content: " ↗"; position:absolute;
+  font-size: 10px;
+  color: #a4c4ee;
+}
+.sp-lab .sp-read b {
+  font-variant-numeric: tabular-nums;
+}
+.sp-legend .sp-slope {
+  font: 11px var(--mono);
+  color: #ddad79;
+  margin-right: 6px;
+  white-space: nowrap;
+}
+.sp-legend .sp-previous {
+  font-size: 11px;
+  color: #9fb2c5;
+  white-space: nowrap;
+}
+.sp-legend .sp-previous[aria-pressed="true"] {
+  background: none;
+  color: #b9c6d1;
+}
+.sp-legend .sp-previous[aria-pressed="false"] {
+  opacity: 0.7;
+  text-decoration: line-through;
+}
+.sp-foot {
+  z-index: 2;
+}
+.sp-equation {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 16px;
+  height: 100%;
+  justify-content: space-between;
+}
+.sp-expression {
+  color: #d3e3f4;
+  font:
+    18px/1.5 "Cambria Math",
+    Georgia,
+    serif;
+  white-space: pre;
+  overflow: auto;
+  min-width: 0;
+  padding-block: 1px;
+}
+.sp-foot .sp-equation button,
+.sp-foot .sp-substitute button {
+  width: auto;
+  height: auto;
+  padding: 0;
+  display: inline;
+  border-radius: 3px;
+  color: var(--sky);
+  font: inherit;
+}
+.sp-foot .sp-expression button {
+  border-bottom: 1px dotted #53799c;
+  border-radius: 0;
+  vertical-align: baseline;
+}
+.sp-foot .sp-expression button:hover,
+.sp-foot .sp-expression button.lit,
+.sp-foot .sp-substitute button:hover {
+  color: #65e6dd;
+  border-color: #65e6dd;
+  background: #16323a;
+}
+.sp-foot .sp-derive {
+  flex: none;
+}
+.sp-foot .sp-derive[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+.sp-foot .sp-derive small {
+  white-space: nowrap;
+}
+.sp-foot .sp-derive:hover small {
+  color: #d4ebff;
+}
+.sp-foot .sp-substitute {
+  display: flex;
+  gap: 4px 13px;
+  flex-wrap: wrap;
+  margin: 7px 0;
+  font: 12px/1.8 var(--mono);
+}
+.sp-foot .sp-substitute button {
+  white-space: nowrap;
+}
+.sp-lab
+  :is(summary, .sp-read button, .sp-handoff, .sp-foot button):focus-visible {
+  outline: 1px solid var(--sky);
+  outline-offset: 1px;
+}
+@media (max-height: 800px) and (min-width: 921px) {
+  .sp-lab .sp-nav .al-model {
+    min-height: 31px;
+    padding-block: 4px;
+  }
+  .sp-nav .sp-group {
+    margin: 9px 5px 4px;
+  }
+}
+@media (max-width: 1120px) {
+  .sp-equation {
+    padding: 0 10px;
+    gap: 10px;
+  }
+  .sp-expression {
+    font-size: 16px;
+  }
+  .sp-foot .sp-derive small {
+    font-size: 11px;
+  }
+}
+@media (max-width: 920px) {
+  .sp-lab .sp-nav .al-model small {
+    display: none;
+  }
+  .sp-lab .sp-nav .al-model {
+    min-height: 30px;
+    padding: 5px 10px;
+  }
+  .sp-lab .sp-nav .al-patches {
+    padding-top: 0;
+  }
+}
+@media (max-width: 640px) {
+  .sp-equation {
+    gap: 6px;
+  }
+  .sp-expression {
+    font-size: 15px;
+  }
+  .sp-fold summary {
+    white-space: normal;
+  }
+}
+
+.sp-summary .sp-read .sp-origin{color:#879eb3;font:11px/1.4 "Segoe UI","Microsoft YaHei",sans-serif}
+.sp-summary .sp-read small:last-child{line-height:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sp-summary .sp-read button:hover .sp-origin{color:var(--aqua)}
+.sp-summary .sp-read button:hover small:first-child:after{display:none}
+
+.sp-lab.sp-full-stage .sp-main{grid-template-rows:auto minmax(300px,1fr) 50px}
+.sp-lab.sp-full-stage .sp-chart{display:none}
+.sp-lab.sp-full-stage .sp-diagram svg{max-height:none}
+.sp-stage .sp-bar>.sp-buttons{margin-right:auto;min-width:0;overflow:auto}
+.sp-stage .sp-bar>button{flex:none}
+.sp-stage .sp-bar>button:hover{color:var(--aqua)}
+
+.sp-lab .sp-nav .st-book {padding:0 0 13px 0; margin-bottom:16px}
+.sp-lab .st-book>b,.studio[data-domain=analog] .st-book>b{color:#7de4d8;background:#0c2529;border-color:#255156}
+@media(max-width:920px){.sp-lab .sp-nav .st-book{display:none}}

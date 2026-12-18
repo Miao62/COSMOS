@@ -1,0 +1,53 @@
+.studio .joint-sub {
+  display: grid;
+  gap: 7px;
+  margin-bottom: 9px;
+}
+.studio .joint-sub .st-inline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.studio .joint-sub .st-inline button {
+  font-size: 11px;
+  flex: 1 0 auto;
+  padding: 4px 5px;
+  min-height: 27px;
+  white-space: nowrap;
+}
+.studio .joint-note {
+  font-size: 12px;
+  line-height: 20px;
+  color: var(--aqua);
+  text-align: left;
+  padding: 0;
+}
+.studio .joint-checks {
+  font-size: 12px;
+  line-height: 1.6;
+  margin-bottom: 10px;
+  color: #9db4c9;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 8px;
+}
+.studio .joint-checks summary {
+  cursor: pointer;
+  color: var(--sky);
+  padding: 3px 0;
+}
+.studio .joint-checks p {
+  color: #a3b6ca;
+  margin: 0 0 8px;
+}
+.studio .joint-checks button {
+  font: inherit;
+  color: inherit;
+  padding: 4px 0;
+}
+.studio .joint-checks p button {
+  color: var(--sky);
+}
+.studio button.joint-note:hover,
+.studio .joint-checks button:hover {
+  text-decoration: underline;
+}

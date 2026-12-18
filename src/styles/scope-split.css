@@ -1,0 +1,188 @@
+/* One split for all schematic + time/frequency workbenches. The instrument
+   readout, parameter rail and formula remain independent of the divider. */
+.scope-split {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 380px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) var(--scope-gap) var(--scope-size, 40%);
+}
+.scope-split.scope-whole {
+  display: contents;
+}
+.scope-whole > .scope-seam {
+  display: none;
+}
+.scope-split:not(.scope-whole)
+  > :is(.st-figure, .st-chart, .sp-stage, .sp-chart) {
+  min-height: 0;
+}
+.scope-seam {
+  position: relative;
+  align-self: stretch;
+  background: #0b121a;
+  user-select: none;
+  z-index: 1;
+}
+.scope-grip {
+  position: absolute;
+  inset: -3px 0;
+  touch-action: none;
+  cursor: row-resize;
+  display: grid;
+  place-items: center;
+  outline-offset: -3px;
+}
+.scope-grip::before,
+.scope-grip::after {
+  content: "";
+  position: absolute;
+  border-radius: 8px;
+  pointer-events: none;
+}
+.scope-grip::before {
+  width: 100%;
+  height: 1px;
+  background: #233244;
+}
+.scope-grip::after {
+  background: #526a83;
+  height: 3px;
+  width: 42px;
+  box-shadow: 0 0 0 3px #0b121a;
+}
+.scope-grip:is(:hover, :focus-visible)::before,
+[data-dragging] .scope-grip::before {
+  background: #4179a9;
+}
+.scope-grip:is(:hover, :focus-visible)::after,
+[data-dragging] .scope-grip::after {
+  background: #8ec9ff;
+}
+.scope-split .scope-auto {
+  position: absolute;
+  left: calc(50% + 28px);
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 0 6px;
+  line-height: 15px;
+  font-size: 10.5px;
+  border-radius: 4px;
+  color: #a8cbee;
+  background: #132235;
+  cursor: pointer;
+}
+.scope-auto[hidden] {
+  display: none;
+}
+.scope-split .scope-auto:hover {
+  background: #224162;
+  color: white;
+}
+.scope-split[data-dragging] {
+  user-select: none;
+  cursor: row-resize;
+}
+.scope-split[data-dragging] > :not(.scope-seam) {
+  pointer-events: none;
+}
+.scope-split > :is(.st-chart, .sp-chart, .al-signal) {
+  border-top: 0;
+}
+.scope-split .st-probe {
+  background: #0a111a;
+  border-top: 0;
+}
+.scope-split .st-legend {
+  flex-wrap: nowrap;
+  align-items: flex-start;
+}
+.scope-split .st-legend > div {
+  align-items: center;
+}
+.scope-split
+  .st-chart
+  > :is(.st-tools, .st-legend, .st-caption, .stability-landmarks) {
+  flex: none;
+}
+.scope-split .st-plot-box {
+  min-height: 0;
+}
+.dx-main > .scope-split:not(.scope-whole),
+.sp-main > .scope-split:not(.scope-whole) {
+  grid-row: 2 / span 2;
+  min-height: 0;
+}
+.dx-main > .scope-split > :is(.dx-stage, .dx-dock) {
+  min-height: 0;
+}
+.al-center > .scope-split {
+  min-height: 0;
+}
+.al-center .scope-split .al-signal {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.al-center .scope-split .al-wave {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+}
+.al-center .scope-split .al-wave > svg {
+  height: 100%;
+  min-height: 0;
+}
+.al-center .scope-split .al-wave > svg path {
+  vector-effect: non-scaling-stroke;
+}
+@media (max-height: 685px) {
+  .st-main .scope-split {
+    min-height: 345px;
+  }
+}
+@media (max-width: 650px) {
+  .st-main .scope-split {
+    flex: none;
+    height: clamp(433px, 62dvh, 660px);
+  }
+}
+@media (pointer: coarse) {
+  .scope-grip {
+    inset-block: -7px;
+  }
+  .scope-split .scope-auto {
+    line-height: 21px;
+    padding-inline: 9px;
+  }
+}
+
+.scope-split[data-chart-only] {
+  grid-template-rows: minmax(0, 1fr);
+}
+.scope-split[data-chart-only] > :is(.dx-stage, .scope-seam) {
+  display: none;
+}
+.differential-lab .dx-tabs > div:first-child {
+  margin-right: auto;
+}
+.differential-lab .dx-tabs .dx-fit {
+  position: sticky;
+  right: -4px;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  flex: none;
+  padding: 0;
+  background: #0e1621;
+  border-radius: 5px;
+  color: #9fb1c4;
+}
+.differential-lab
+  .dx-tabs
+  .dx-fit:is(:hover, :focus-visible, [aria-expanded="true"]) {
+  background: #1b2b40;
+  color: #a7d4ff;
+}

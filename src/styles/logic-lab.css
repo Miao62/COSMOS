@@ -1,0 +1,568 @@
+.logic-lab {
+  --left: clamp(210px, 16.8vw, 250px);
+  --right: clamp(274px, 20.8vw, 322px);
+  --sky: #7dbbff;
+  --aqua: #5ec4d4;
+  --faint: #8c9db2;
+  --line: #202c38;
+  --math: "Cambria Math", Cambria, Georgia, serif;
+  display: grid;
+  grid-template-columns: var(--left) minmax(0, 1fr) var(--right);
+  font:
+    13px Inter,
+    "Segoe UI",
+    "Microsoft YaHei",
+    sans-serif;
+}
+.logic-lab.no-inspector {
+  grid-template-columns: var(--left) minmax(0, 1fr);
+}
+.logic-lab * {
+  scrollbar-width: thin;
+  scrollbar-color: #344255 transparent;
+}
+.logic-lab h3,
+.logic-lab .view-label {
+  color: var(--faint);
+  font: 500 11px var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+.logic-lab .al-model {
+  min-height: clamp(42px, 5.5vh, 54px);
+  padding-block: 6px;
+}
+.logic-lab .al-model small {
+  font-size: 11px;
+}
+.logic-lab .al-model svg {
+  flex: none;
+}
+.logic-settings {
+  display: grid;
+  gap: 17px;
+  padding-top: 17px;
+  border-top: 1px solid var(--line);
+}
+.logic-settings .eyebrow {
+  font-size: 10.5px;
+  color: var(--faint);
+  padding-left: 3px;
+}
+.logic-settings .seg button {
+  padding: 0 3px;
+}
+.logic-lab .seg {
+  border-color: #263645;
+  background: #090e15;
+}
+.logic-lab .seg button.active {
+  background: #1b2939;
+  box-shadow: inset 0 0 0 1px #2c4056;
+}
+.logic-center {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.logic-stage {
+  background: #0a0f16;
+  border-bottom: 1px solid var(--line);
+  padding: clamp(16px, 2.6vh, 28px) clamp(16px, 2vw, 32px)
+    clamp(17px, 2.5vh, 26px);
+}
+.logic-stage header,
+.gate-title,
+.logic-actions,
+.logic-paths {
+  display: flex;
+  align-items: center;
+}
+.logic-stage header {
+  justify-content: space-between;
+  gap: 6px;
+}
+.logic-stage .eyebrow {
+  font-size: 10px;
+  color: var(--sky);
+}
+.gate-title {
+  gap: 12px;
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+.gate-title h1 {
+  font-size: clamp(20px, 1.75vw, 26px);
+  font-weight: 550;
+  letter-spacing: -0.04em;
+}
+.gate-title span {
+  color: var(--faint);
+  font-size: 12px;
+}
+.logic-actions {
+  gap: 4px;
+}
+.logic-actions .lock-btn {
+  height: 32px;
+  margin-left: 6px;
+  white-space: nowrap;
+  background: #101923;
+  border-color: #27394c;
+}
+.logic-stage .formula {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  font: italic clamp(23px, 2.2vw, 34px) var(--math);
+  gap: 0.38em;
+  min-height: clamp(58px, 8.5vh, 90px);
+}
+.logic-stage .assignment {
+  white-space: nowrap;
+  color: #cce2ff;
+}
+.logic-lab .math,
+.logic-lab .formula input {
+  min-width: 0;
+  background: transparent;
+  color: #e0eaf6;
+  font: inherit;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  padding: 6px 10px;
+}
+.logic-lab .math {
+  gap: 12px;
+  position: relative;
+}
+.logic-lab .math > .subexpr {
+  white-space: nowrap;
+  overflow: auto;
+  padding: 0.18em 1px;
+  scrollbar-width: thin;
+}
+.logic-lab .math > svg {
+  color: #65839e;
+}
+.logic-lab .math:hover {
+  background: #101a27;
+  border-color: #243547;
+}
+.logic-lab .formula input {
+  font: 18px var(--mono);
+  width: min(460px, 80%);
+  background: #080c12;
+  color: var(--ice);
+  border-color: #5279a3;
+  outline: none;
+}
+.logic-lab .invalid input {
+  border-color: #ba7356;
+}
+.logic-stage .error-tip {
+  top: 85%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 100%;
+}
+.logic-result {
+  white-space: nowrap;
+  font-style: normal;
+  color: #91a3b8;
+}
+.logic-result b {
+  color: var(--aqua);
+  font: 500 0.94em var(--mono);
+}
+.logic-paths {
+  justify-content: center;
+  gap: 16px;
+  font-size: 11.5px;
+  color: #889bb2;
+}
+.logic-paths [data-on="true"] {
+  color: var(--sky);
+}
+.logic-paths span:nth-of-type(2)[data-on="true"] {
+  color: var(--aqua);
+}
+.logic-paths i {
+  height: 11px;
+  width: 1px;
+  background: #2a3544;
+}
+.logic-lab .canvas-area {
+  background:
+    radial-gradient(circle at 10px 10px, #17222e 1px, transparent 1.2px) 0 0 /
+      20px 20px,
+    #080b10;
+}
+.logic-lab .workspace-head {
+  height: 56px;
+}
+.logic-lab .flow {
+  border-radius: 18px;
+  height: 32px;
+}
+.logic-lab .flow button {
+  border-radius: 14px;
+  padding-inline: 13px;
+  font-size: 11.5px;
+}
+.logic-lab .circuit-view {
+  left: 0;
+  top: 45px;
+  width: 100%;
+  height: calc(100% - 123px);
+}
+.logic-lab .canvas-tools {
+  bottom: 33px;
+  backdrop-filter: none;
+}
+.logic-lab .canvas-caption {
+  font:
+    11px "Segoe UI",
+    "Microsoft YaHei",
+    sans-serif;
+}
+.logic-lab .inspector {
+  width: auto;
+  min-width: 0;
+  min-height: 0;
+  border-color: var(--line);
+}
+.logic-lab .inspector-title {
+  border: 0;
+  height: 53px;
+  padding-top: 8px;
+}
+.logic-lab .inspector-title h3 {
+  margin: 0;
+}
+.logic-lab .inspect-scroll > section {
+  padding: 16px;
+  border-color: var(--line);
+}
+.logic-lab .inspect-scroll .monitor {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+  padding-top: 0;
+}
+.logic-card {
+  display: grid;
+  gap: 7px;
+  padding: 10px;
+  background: #101721;
+  border: 1px solid #253343;
+  border-radius: 5px;
+  color: #cfe4ff;
+  font: 12px var(--mono);
+}
+.logic-card strong {
+  color: #dbeaff;
+  font: 500 20px var(--mono);
+}
+.logic-card small {
+  font:
+    11px "Segoe UI",
+    "Microsoft YaHei",
+    sans-serif;
+  color: #94a9c2;
+}
+.logic-card [data-signal="0"],
+.logic-result[data-level="0"] b {
+  color: var(--aqua);
+}
+.logic-card [data-signal="1"],
+.logic-result[data-level="1"] b {
+  color: var(--sky);
+}
+.logic-card [data-signal="X"],
+.logic-card [data-signal="Z"] {
+  color: #f2ad7c;
+}
+.logic-lab .inspector h3 small {
+  letter-spacing: 0.04em;
+  text-transform: none;
+}
+.logic-lab .input-rows {
+  padding: 1px;
+  max-height: 24vh;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(70px, 1fr));
+  gap: 7px 11px;
+}
+.logic-lab .bit-row {
+  min-width: 0;
+  gap: 3px;
+  min-height: 26px;
+  justify-content: flex-start;
+}
+.logic-lab .bit-row button:focus-visible {
+  outline-offset: -1px;
+}
+.logic-lab .bit-row b {
+  min-width: 0.8em;
+  font: italic 16px var(--math);
+  color: #d7eaff;
+}
+.logic-lab .bit-row button span {
+  font-size: 12px;
+  height: 20px;
+  line-height: 20px;
+}
+.logic-lab .bit-row .chosen.high {
+  color: #bde8ff;
+}
+.logic-lab .table-scroll {
+  max-height: clamp(164px, 30vh, 330px);
+}
+.logic-lab .table-scroll table {
+  font-size: 12px;
+}
+.logic-lab .table-scroll :is(th, td) {
+  height: clamp(22px, 3vh, 28px);
+}
+.logic-lab .current .ycell {
+  color: var(--aqua);
+}
+.logic-lab .metric b,
+.logic-lab .tree-toggle {
+  font-size: 11.5px;
+}
+@media (max-height: 805px) {
+  .logic-lab .logic-library {
+    gap: 10px;
+    padding-top: 14px;
+  }
+  .logic-lab .al-model {
+    min-height: 39px;
+    padding-block: 4px;
+  }
+  .logic-lab .logic-settings {
+    padding-top: 12px;
+    gap: 10px;
+  }
+  .logic-lab .inspect-scroll > section {
+    padding-block: 11px;
+  }
+  .logic-lab .inspect-scroll .monitor {
+    padding-top: 0;
+  }
+  .logic-stage {
+    padding-block: 13px;
+  }
+  .logic-stage .formula {
+    min-height: 55px;
+  }
+  .logic-lab .inspector-title {
+    height: 44px;
+    padding-top: 4px;
+  }
+}
+@media (max-width: 1140px) {
+  .logic-lab {
+    --left: 181px;
+    --right: 242px;
+  }
+  .logic-lab .logic-library {
+    padding-inline: 11px;
+  }
+  .logic-lab .inspect-scroll > section {
+    padding-inline: 12px;
+  }
+  .logic-lab .input-rows {
+    grid-template-columns: repeat(auto-fit, minmax(62px, 1fr));
+    gap: 6px;
+  }
+  .logic-lab .gate-title span {
+    font-size: 11px;
+  }
+  .logic-lab .logic-card {
+    padding: 8px;
+  }
+}
+@media (max-width: 960px) {
+  .logic-lab {
+    --left: 151px;
+    --right: 212px;
+  }
+  .logic-lab .logic-library {
+    padding-inline: 7px;
+  }
+  .logic-lab .al-model {
+    gap: 7px;
+    padding-inline: 5px;
+  }
+  .logic-lab .logic-settings .seg button {
+    font-size: 10.5px;
+  }
+  .logic-stage {
+    padding-inline: 11px;
+  }
+  .logic-lab .workspace-head {
+    padding-inline: 12px;
+  }
+  .logic-lab .canvas-caption {
+    left: 12px;
+    font-size: 10px;
+  }
+  .logic-lab .bit-row button span {
+    width: 16px;
+  }
+  .logic-lab .input-rows {
+    grid-template-columns: repeat(auto-fit, minmax(56px, 1fr));
+    column-gap: 4px;
+  }
+  .logic-lab .logic-card small {
+    font-size: 10px;
+  }
+  .logic-lab .logic-card {
+    padding: 6px;
+    gap: 5px;
+  }
+  .logic-lab .gate-title span {
+    display: none;
+  }
+}
+@media (max-height: 690px) {
+  .logic-lab .inspect-scroll > section {
+    padding-block: 8px;
+  }
+  .logic-lab .metric {
+    margin-top: 6px;
+  }
+  .logic-lab .inspector h3 {
+    margin-bottom: 7px;
+  }
+  .logic-lab .inspector-title {
+    height: 36px;
+  }
+  .logic-lab .inspector-title h3 {
+    margin: 0;
+  }
+  .logic-lab .logic-library {
+    padding-block: 9px;
+    gap: 9px;
+  }
+  .logic-lab .al-model {
+    min-height: 31px;
+    padding-block: 3px;
+  }
+  .logic-lab .al-model small {
+    display: none;
+  }
+  .logic-lab .al-model svg:first-child {
+    height: 20px;
+  }
+  .logic-lab .al-side h3 {
+    margin-bottom: 5px;
+  }
+  .logic-stage {
+    padding-block: 9px;
+  }
+  .logic-stage .formula {
+    min-height: 49px;
+    font-size: 22px;
+  }
+  .logic-lab .circuit-view {
+    top: 40px;
+    height: calc(100% - 109px);
+  }
+  .logic-lab .canvas-tools {
+    bottom: 25px;
+  }
+  .logic-lab .canvas-caption {
+    bottom: 6px;
+  }
+}
+@media (max-width: 760px) {
+  .logic-lab,
+  .logic-lab.no-inspector {
+    --left: 140px;
+    grid-template-columns: var(--left) minmax(0, 1fr);
+  }
+  .logic-lab .inspector {
+    width: 231px;
+    position: absolute;
+    right: 0;
+    inset-block: 0;
+    z-index: 4;
+    box-shadow: -8px 0 25px #0005;
+  }
+  .logic-lab .logic-actions {
+    gap: 0;
+  }
+  .logic-lab .logic-actions button {
+    margin: 0;
+  }
+  .logic-lab .history-action {
+    width: 25px;
+  }
+  .logic-lab .logic-actions .lock-btn {
+    font-size: 10px;
+    padding: 0 6px;
+  }
+}
+@media (max-width: 585px) {
+  .logic-lab,
+  .logic-lab.no-inspector {
+    display: flex;
+    flex-direction: column;
+  }
+  .logic-lab .logic-library {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    flex: none;
+    overflow-x: auto;
+    padding: 6px 9px;
+    gap: 5px;
+  }
+  .logic-library section {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+  }
+  .logic-library h3,
+  .logic-lab .al-model small,
+  .logic-lab .al-model svg {
+    display: none;
+  }
+  .logic-lab .al-model {
+    min-height: 32px;
+    width: auto;
+    padding: 0 9px;
+    white-space: nowrap;
+  }
+  .logic-center {
+    flex: 1;
+  }
+  .logic-library .logic-settings {
+    border: 0;
+    padding: 0;
+  }
+  .logic-settings .eyebrow {
+    display: none;
+  }
+  .logic-lab .logic-library .seg button {
+    width: auto;
+    padding: 0 8px;
+  }
+  .logic-lab .workspace-head {
+    height: 43px;
+  }
+  .logic-lab .canvas-caption {
+    left: 7px;
+    font-size: 9px;
+  }
+  .logic-lab .key-button {
+    right: 4px;
+    bottom: 4px;
+  }
+}

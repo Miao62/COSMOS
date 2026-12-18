@@ -1,0 +1,73 @@
+.logic-truth {
+  overflow: auto;
+  max-height: 244px;
+  scrollbar-width: thin;
+}
+.logic-truth table {
+  text-align: center;
+}
+.logic-truth thead {
+  position: sticky;
+  top: 0;
+  background: #0d151f;
+}
+.logic-truth tr[aria-current="true"] {
+  background: #18293a;
+}
+.logic-truth tbody tr {
+  cursor: pointer;
+}
+.logic-truth tr th,
+.logic-truth tr td {
+  padding: 4px;
+}
+.studio .logic-table {
+  overflow-x: auto;
+}
+.studio .logic-table tr[aria-current="true"] td {
+  color: #72d3c5;
+}
+.studio .logic-table td:first-child {
+  white-space: nowrap;
+}
+.studio .logic-grid {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(23px, 1fr));
+  margin: 6px 0;
+  gap: 3px;
+}
+.studio .logic-grid button {
+  background: #142131;
+  color: #90b4d0;
+  border: 1px solid transparent;
+  line-height: 21px;
+  display: grid;
+  font: 12px var(--mono);
+  padding: 4px;
+}
+.studio .logic-grid button[aria-pressed="true"] {
+  background: #123039;
+  color: #6de5ce;
+}
+.studio .logic-grid button[aria-current="true"] {
+  border-color: #d6aa6e;
+}
+.studio .logic-grid button small {
+  font-size: 10px;
+  color: #8399aa;
+}
+.studio .logic-grid button:hover {
+  border-color: #80b7e4;
+}
+.studio .logic-drag {
+  cursor: grab;
+  touch-action: none;
+  outline: none;
+}
+.studio .logic-drag:active {
+  cursor: grabbing;
+}
+.studio .logic-drag:hover rect,
+.studio .logic-drag:focus rect {
+  stroke: white;
+}

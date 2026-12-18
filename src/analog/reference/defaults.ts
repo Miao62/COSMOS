@@ -1,0 +1,106 @@
+import { otaDefaults } from "../design";
+import type { Params } from "../../studio/types";
+
+// Only SI values cross chapter boundaries. bgN is the emitter area ratio A₂/A₁,
+// bgRatio is I₁/I₂. The two knobs need not be slaved to each other.
+export const referenceDefaults: Params = {
+  refTau: 2e-6,
+  refDivided: 0,
+  refCB: 200e-12,
+  refClockDuty: 0.5,
+  bgTc: 0,
+  bgDTc: 0,
+  bgRatioErr: 0,
+  bgMirrorErr: 0,
+  bgVos: 0,
+  bgFinite: 0,
+  bgGain: 1e3,
+  bgLine: 0,
+  bgStart: 1,
+  bgInMin: 0.45,
+  bgInTop: 0.15,
+  bgIq: 5e-6,
+  bgLockM: 0,
+  bgLockVos: 0,
+  bgLockProcess: 0,
+  bgSense: 0,
+  bgLoad: 1e-6,
+  bgWidth: 2e-6,
+  bgRo: 2e4,
+  bgPole: 5e4,
+  bgLoop: 30,
+  bgBypass: 0,
+  bgCL: 220e-12,
+  bgPar: 1e-12,
+  bgCopyGm: 100e-6,
+  bgEn: 20e-9,
+  bgCorner: 500,
+  bgHF: 2e-3,
+  bgLayer: 0,
+  bgReg: 1,
+  bgPrecCenter: 1.2,
+  bgPrecRatio: 1,
+  bgPort: 0,
+};
+export const calibrated: Params = {
+  bgTc: 0,
+  bgDTc: 0,
+  bgRatioErr: 0,
+  bgMirrorErr: 0,
+  bgVos: 0,
+  bgFinite: 0,
+  bgLine: 0,
+  bgHF: 0,
+};
+export const fullParams = (p: Params): Params => ({
+  ...otaDefaults,
+  ...referenceDefaults,
+  ...p,
+});
+export const thermalSlope = 8.617333262145e-5;
+export const zeroC = 273.15;
+export const t0 = 300;
+export const tMin = zeroC - 40;
+export const tMax = zeroC + 125;
+export const nominalM = 1.5e-3 / (thermalSlope * Math.log(8));
+export const idealReference: Params = {
+  ...calibrated,
+  bgVbe: 0.75,
+  bgA: -1.5e-3,
+  bgB: 0,
+  bgN: 8,
+  bgRatio: 1,
+  bgM: nominalM,
+  bgR: 10e3,
+  bgScale: 0.5,
+  bgLow: 0,
+  bgReverse: 0,
+  refSelfLoop: 0,
+  bgStart: 1,
+  bgLockM: 0,
+  bgLockProcess: 0,
+  bgLockVos: 0,
+  bgInMin: 0.45,
+  bgInTop: 0.15,
+  temp: 300,
+  vdd: 3,
+};
+export const constantGmPreset: Params = {
+  vdd: 3,
+  temp: 300,
+  ambient: 0,
+  mu: 1,
+  bRef: 5e-4,
+  refK: 4,
+  refRs: 1e4,
+  refTc: 0,
+  refSC: 0,
+  refStart: 1,
+  refStrength: 1,
+  refInit: 0,
+  refRamp: 20e-6,
+  refTau: 2e-6,
+  mirror: 2,
+  bias: 2,
+  mode: 0,
+};

@@ -1,0 +1,261 @@
+.experiment-head {
+  min-width: 0;
+  container-type: inline-size;
+}
+.experiment-bar,
+.experiment-note,
+.experiment-actions {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  min-width: 0;
+}
+.experiment-bar {
+  flex-wrap: wrap;
+  color: #acbfd2;
+  font-size: 12px;
+  justify-content: space-between;
+  gap: 6px 12px;
+  padding: 5px 2px 0;
+}
+.experiment-note {
+  flex-wrap: wrap;
+  gap: 4px 7px;
+}
+.experiment-note svg {
+  color: #81b6eb;
+  flex: none;
+}
+.experiment-note output {
+  margin-left: 3px;
+  font: 12px var(--mono);
+  color: #6cd3c9;
+  white-space: nowrap;
+}
+.experiment-actions {
+  gap: 5px;
+  max-width: 100%;
+  flex-wrap: wrap;
+}
+.experiment-bar .experiment-actions button {
+  border-radius: 6px;
+  border: 1px solid #2a3c50;
+  font:
+    500 12px/1.4 "Segoe UI",
+    "Microsoft YaHei",
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  padding: 5px 11px;
+  min-width: 49px;
+  background: #101c2a;
+  color: #c0d8ee;
+  transition:
+    color 0.12s,
+    background 0.12s,
+    border-color 0.12s;
+  white-space: nowrap;
+}
+.experiment-actions button:hover:enabled,
+.experiment-factors button:hover {
+  background: #192e41;
+  border-color: #4d7497;
+  color: #ebf6ff;
+}
+.experiment-head .experiment-actions button[aria-pressed="true"],
+.sp-main .experiment-factors button[aria-pressed="true"] {
+  border-color: #5083b5;
+  background: #193753;
+  color: #aed6ff;
+}
+.experiment-actions button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.experiment-actions button:focus-visible,
+.experiment-factors button:focus-visible {
+  outline: 2px solid #8cbdf4;
+  outline-offset: 1px;
+}
+.differential-lab .experiment-head .dx-heading {
+  padding-top: 12px;
+}
+.sp-lab .sp-main {
+  grid-template-rows: auto minmax(195px, 1fr) minmax(205px, 1.08fr) 51px;
+}
+.sp-lab.sp-large .sp-main {
+  grid-template-rows: auto minmax(310px, 1fr) 49px;
+}
+.sp-main .experiment-head header {
+  min-height: 46px;
+  border: none;
+}
+.sp-main .experiment-bar {
+  padding: 1px 18px 10px;
+  border-bottom: 1px solid #202c38;
+}
+.sp-nav .sp-group {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 11px;
+  color: #899db4;
+  letter-spacing: 0.05em;
+  margin: 12px 5px 6px;
+}
+.sp-nav .sp-group:after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: #1e2a36;
+}
+.sp-nav h3 + .sp-group {
+  margin-top: 4px;
+}
+.sp-lab .sp-nav .al-model {
+  min-height: 41px;
+  padding: 4px 6px;
+}
+.sp-lab .sp-nav .al-model small {
+  margin-top: 2px;
+  font-size: 10.5px;
+}
+.experiment-factors {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  overflow: auto;
+  height: 100%;
+  font: 12px var(--mono);
+  padding: 8px 15px;
+  color: #9eb4c7;
+}
+.experiment-factors > span {
+  white-space: nowrap;
+}
+.experiment-factors button {
+  display: grid;
+  gap: 4px;
+  justify-items: center;
+  text-align: center;
+  min-width: 142px;
+  border: 1px solid #304254;
+  border-radius: 8px;
+  padding: 8px 6px;
+  background: #101b27;
+  color: #ccdeec;
+}
+.experiment-factors button small {
+  font-size: 11px;
+  white-space: nowrap;
+  color: #83d6c6;
+}
+.experiment-factors svg {
+  height: clamp(30px, 5.5vh, 58px);
+  width: 124px;
+}
+@container (max-width:715px) {
+  .experiment-bar {
+    font-size: 11.5px;
+    gap: 5px 8px;
+  }
+  .experiment-bar .experiment-note output {
+    font-size: 11px;
+    margin: 0;
+  }
+  .experiment-bar .experiment-actions button {
+    min-width: 38px;
+    font-size: 11.5px;
+    padding: 4px 7px;
+  }
+  .sp-main .experiment-head .experiment-bar {
+    padding-inline: 10px;
+  }
+}
+@media (max-height: 760px) {
+  .differential-lab .experiment-head .dx-heading {
+    padding-top: 6px;
+    padding-bottom: 0;
+  }
+  .sp-main .experiment-head header {
+    min-height: 39px;
+  }
+  .sp-main .experiment-head .experiment-bar {
+    padding-bottom: 6px;
+  }
+  .sp-lab .sp-main {
+    grid-template-rows: auto minmax(175px, 1fr) minmax(188px, 1.08fr) 44px;
+  }
+  .sp-lab .sp-nav .al-model {
+    min-height: 37px;
+    padding: 3px 5px;
+  }
+  .sp-nav .sp-group {
+    margin: 7px 5px 3px;
+  }
+}
+@media (min-width: 921px) and (max-height: 690px) {
+  .differential-lab .dx-main {
+    grid-template-rows: auto minmax(221px, 1.58fr) minmax(155px, 1fr) 42px;
+    gap: 6px;
+    padding-bottom: 7px;
+  }
+}
+@media (max-width: 920px) {
+  .sp-nav .sp-group {
+    display: none;
+  }
+  .sp-lab .sp-nav .al-model {
+    padding: 4px 10px;
+    min-width: max-content;
+  }
+}
+
+/* A parameter link is part of the one-line prompt, beside the live result. */
+.experiment-note .experiment-start {
+  display: inline;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  line-height: 1.5;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.experiment-note .experiment-start strong {
+  color: #94ccff;
+  font-weight: 500;
+  text-decoration: underline dotted #6086a3;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.experiment-note .experiment-start:is(:hover, :focus-visible) {
+  color: #c2e3ff;
+  background: transparent;
+}
+.experiment-note .experiment-start:is(:hover, :focus-visible) strong {
+  text-decoration: underline solid currentColor;
+}
+.experiment-note .experiment-start:focus-visible {
+  outline: 2px solid #628fb3;
+  outline-offset: 2px;
+}
+:is(.differential-lab, .sp-lab)
+  :is([data-field], .dx-slider, [data-control]):focus-within {
+  background: #142538;
+  border-radius: 4px;
+  box-shadow: 0 0 0 3px #142538;
+}
+:is(.differential-lab, .sp-lab)
+  :is(
+    [data-diff-patch],
+    [data-mirror-patch],
+    .dx-seg button,
+    button[data-knob],
+    select[data-knob]
+  ):focus {
+  outline: 2px solid #83b8ef;
+  outline-offset: -2px;
+}

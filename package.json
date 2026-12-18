@@ -1,0 +1,73 @@
+{
+  "name": "cosmos-cmos-workbench",
+  "version": "0.1.0",
+  "description": "COSMOS — Constellation Operating System of MOSFETs",
+  "private": true,
+  "type": "module",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 1420 --strictPort",
+    "build": "tsc --noEmit && vite build",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "tauri": "tauri",
+    "standalone": "npm run build && node scripts/standalone.mjs",
+    "desktop:run": "npm run build && electron .",
+    "desktop:build": "npm run build && electron-builder --win portable",
+    "test:differential-browser": "node tests/differential-browser.mjs",
+    "test:mirror-browser": "node tests/mirror-browser.mjs",
+    "test:experiment-browser": "node tests/experiment-browser.mjs",
+    "test:interaction-browser": "node tests/interaction-browser.mjs",
+    "test:spectral-browser": "node tests/spectral-browser.mjs",
+    "test:course-ui": "node scripts/check-labs.mjs",
+    "test:browser": "node tests/browser.mjs",
+    "test:amplifier-browser": "node tests/amplifier-browser.mjs",
+    "test:device-browser": "node tests/device-browser.mjs"
+  },
+  "build": {
+    "appId": "com.cosmos.eda",
+    "productName": "COSMOS",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "!dist/COSMOS*.html",
+      "electron/**/*",
+      "src-tauri/icons/icon.ico"
+    ],
+    "win": {
+      "icon": "src-tauri/icons/icon.ico",
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "COSMOS-${version}-Portable.${ext}"
+    },
+    "portable": {
+      "artifactName": "COSMOS-${version}-Portable.${ext}"
+    }
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2.8.0",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.8.0",
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.1.10",
+    "@types/react-dom": "^19.1.7",
+    "@vitejs/plugin-react": "^5.0.0",
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0",
+    "playwright-core": "^1.55.0",
+    "typescript": "~5.9.2",
+    "vite": "^7.1.0",
+    "vitest": "^3.2.4"
+  }
+}
