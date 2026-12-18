@@ -1,16 +1,66 @@
-# COSMOS
+<h1 align="center">COSMOS</h1>
 
-**可以动手的数字与模拟 CMOS 实验室。** 从一只 MOS 管、一对差分输入，走到存储单元、运放补偿和带隙基准。拖动参数时，原理图、工作点、曲线和公式一起更新。
+<p align="center">
+  <strong>数字与模拟 CMOS 交互实验室</strong><br>
+  <a href="#本地运行">本地运行</a>　·　<a href="FOUNDATIONS.md">操作手册</a>　·　<a href="COSMOS-COURSES.md">更多实验</a>
+</p>
 
-[本地运行](#本地运行) · [从差分对开始](#从差分对开始) · [跨章实验](#跨章实验) · [课程地图](#课程地图) · [开发与验证](#开发与验证)
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/images/opening.png">
+  <img width="100%" src="docs/images/cosmos.webp" alt="COSMOS 展开为 Constellation Operating System of MOSFETs。FLOW 的 O 放大，露出 XOR2 的晶体管电路。切换真值表，导通路径随输入改变。">
+</picture>
 
-![COSMOS 差分实验室。差模输入为正 120 mV，蓝色支路 154 µA，金色支路 46 µA。下方显示两条转向曲线和当前工作点。](docs/images/pair.png)
+<p align="center"><strong>F</strong>ormulating <strong>L</strong>ogic, <strong>O</strong>rchestrating <strong>W</strong>orlds.</p>
 
-在同一个 **200 µA** 的尾电流下，输入从 0 变到 +120 mV，原本均分的两路电流变成约 **154 µA** 和 **46 µA**。图中的两颗圆点，正是此刻两只输入管的电流。
+**FLOW** 里的 **O** 逐渐放大，露出一个由 14 只晶体管组成的异或门。选中 **XOR2**，点真值表里的 `01`，沿着亮起的线路，看看输出端的 `1` 从哪儿来。
+
+换成你自己设计的电路，再点左上角的 **COSMOS**。开场会重播，这回 **O** 里出现的就是你的作品。
+
+## CMOS Synthesis · 16 管变 8 管
+
+把 `~(DA+DB+CA+CB)` 粘到 **数字 CMOS → CMOS** 顶部的公式栏，按回车。等上拉和下拉网络画好，点左下角的 **Factored**，看看哪些支路合并了。
+
+<a href="docs/images/synthesis-workbench.png">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/images/synthesis.png">
+    <img width="100%" src="docs/images/synthesis.webp" alt="同一逻辑函数提取公因式前后的晶体管网络。输入从 1000 切到 1010，左右两图同时从上拉导通切换为下拉导通。点击查看完整工作台。">
+  </picture>
+</a>
+
+新公式是 `~((A+B)·(C+D))`。提取公因式后，**晶体管少了一半，16 行真值表一行都没变。**
+
+在真值表里从 `1000` 切到 `1010`，只有 C 变了。看右图，经过 C、D 的上拉路径断开，A、C 控制的两只 NMOS 把输出接到了地。
+
+## Amp Lab · 一根线，增益差 105 倍
+
+在 **模拟 CMOS → 03 放大** 选 **Common Source**。保留默认的小信号参数，把负载从 **Diode-Connected PMOS** 切到 **PMOS Current Source**。盯住上面那只管子的金色栅极连线。
+
+[![共源级的两种 PMOS 负载。左图栅漏短接，节点增益为 −0.6592 V/V。右图栅极接固定偏置，节点增益为 −69.49 V/V。点击查看完整工作台。](docs/images/amp-loads.png)](docs/images/amp-workbench.png)
+
+左图把栅极接回漏极。输出电压一升高，PMOS 供给的电流就减小，抑制输出继续上升。右图把栅极接到固定偏置，负载的小信号电阻从 **497 Ω** 升到 **80 kΩ**。同样输入 1 mV，输出幅值从 **659 µV** 变成 **69.5 mV**，相差约 **105 倍**。
+
+把鼠标移到增益公式里的 **Z<sub>P</sub>** 或 **r<sub>o2</sub>** 上，电路中对应的部分会亮起来。这两次，输入管的跨导 **gₘ** 都是 **2 mS**。
+
+## Device Lab · 电流不变，跨导翻倍
+
+刚才的 gₘ 是直接给定的。如果不增加偏置电流，能把它做大吗？
+
+到 **模拟 CMOS → 02 器件**，点 **恒流降 VOV**。两只 NMOS 从同一个工作点出发，左边保留原样，右边锁住漏极电流，逐渐降低栅压。
+
+<a href="docs/images/device-workbench.png">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/images/device.png">
+    <img width="100%" src="docs/images/device.webp" alt="右侧 NMOS 的剖面和读数。漏极电流保持 95.2 µA，过驱动电压从 450 mV 降到 225 mV，宽度从 4 µm 增到 16 µm，跨导从 423 µS 升到 846 µS。点击查看完整工作台。">
+  </picture>
+</a>
+
+在这个长沟道饱和区模型里，**gₘ = 2I<sub>D</sub> / V<sub>OV</sub>**。电流保持 **95.2 µA**，过驱动电压减半，跨导就从 **423 µS** 翻到 **846 µS**。再看剖面右侧的 W。为维持同样的电流，沟道宽度要从 **4 µm** 增至 **16 µm**。
+
+分别点两只管子的 **gₘ** 读数。给两边栅极同样的 **+10 mV** 扰动，哪一只的漏极电流变化更大？
 
 ## 本地运行
 
-使用 Node.js 24 和 npm。在终端执行以下命令，浏览器打开 [本地工作台](http://127.0.0.1:1420/)。
+准备 Node.js 24 和 npm，在终端运行以下命令。
 
 ```sh
 git clone https://github.com/Miao62/COSMOS.git
@@ -19,84 +69,31 @@ npm ci
 npm run dev
 ```
 
-需要离线使用时，运行 `npm run standalone`，然后打开本机生成的 `dist/COSMOS.html`。运行 `npm run desktop:run` 可以从源码启动 Electron 桌面版。仓库提供源码、文档和测试，构建产物留在本机。
+打开 [COSMOS 工作台](http://127.0.0.1:1420/)。按 **Ctrl + K** 可直接搜索实验。想离线使用，运行 `npm run standalone` 后双击 `dist/COSMOS.html`。桌面版可用 `npm run desktop:run` 从源码启动。
 
-## 从差分对开始
+<details>
+<summary>更多实验与模型说明</summary>
 
-1. 在 **模拟 CMOS → 04 差分 → 基础差分对** 里，点标题下方的 **差模输入**。右侧会展开对应参数，方向键可微调。
-2. 依次点 **+120 mV**、**差模归零**、**−120 mV**。看蓝、金两条支路的电流怎样交换，再看它们的和。
-3. 点金色图例 **ID₂**。图上只保留该支路，纵轴随它自动缩放。再点同一图例或 **全部**，恢复两路对照。
-4. 打开 **源极退化**，切到 **Gm**。增大源极电阻，观察零点附近的跨导下降，再比较相同跨导下降容限下的线性输入范围。
+- [逻辑综合、放大器与器件操作手册](FOUNDATIONS.md) · [两条三分钟实验路线](COSMOS-COURSES.md)
+- 数字 CMOS　[器件与互连](DIGITAL-FRONT.md) · [组合逻辑](DIGITAL-LOGIC.md) · [时序与动态逻辑](DIGITAL-SEQ.md) · [存储与系统设计](DIGITAL-MEMORY.md)
+- 模拟 CMOS　[差分与电流镜](COSMOS-04-08.md) · [频率、噪声与反馈](COSMOS-06-08.md) · [运放](ANALOG-09.md) · [稳定性](ANALOG-10.md) · [偏置与基准](ANALOG-12.md)
 
-![单独查看第二支路。工作点仍在 120 mV，图例保留两路读数，可以直接切换或恢复全部。](docs/images/isolation.png)
+开场录自工作台。三张实验图用 COSMOS 生成的电路、剖面和读数重新排版，点击可看完整界面。FLOW 显示理想开关的导通路径，放大器演示采用低频小信号模型，器件剖面为定性示意。实际芯片设计仍需结合工艺模型和寄生参数验证。
 
-下方图表会适应窗口。上下拖动分隔线可以指定高度，双击分隔线恢复自动布局。点图表右上角的放大按钮能保留右侧调参区，按 **Esc** 返回。按 **Ctrl + K** 可以直接搜章节、实验或器件。
+</details>
 
-### 接着做四个小实验
+<details>
+<summary>源码与验证</summary>
 
-| 05 · 低压共源共栅 | 06 · 共源级的频率响应 |
-| --- | --- |
-| ![普通镜、传统共源共栅与低压共源共栅的电压余量](docs/images/mirror.png) | ![栅漏电容高亮，幅频与相频对照精确解、米勒近似和主极点近似](docs/images/miller.png) |
-| 选 **压降 0.6 V**，切换普通偏置和低压偏置。默认设计所需的最小压降由 0.8 V 降至 0.4 V，改变的是偏置方式。 | 点 **栅漏电容**，把 40 fF 改成 160 fF。再点 **Miller** 图例，幅频和相频会一起切换。 |
-
-| 07 · 差分噪声 | 08 · 带宽与阶跃 |
-| --- | --- |
-| ![选中 M3 尾源噪声，1% 负载失配让差分端出现残余噪声](docs/images/noise.png) | ![开环与闭环幅相对照，上方显示误差信号和反馈信号](docs/images/feedback.png) |
-| 选 **M₃ · 尾源**，把负载从匹配切到 **1%** 失配。原先抵消的共模噪声开始出现在差分输出端。独立器件的噪声仍需按功率合成。 | 在单极点负反馈模型里选择 **β = 10%**。开环低频增益为 1000 V/V 时，闭环约为 9.90 V/V。对照两条曲线，找出带宽的变化。 |
-
-[第 4–8 章操作指南](COSMOS-04-08.md)收录了这五章的入门步骤和全通网络示例。[频率、噪声与反馈模型](COSMOS-06-08.md)说明了各项近似的成立条件。
-
-## 跨章实验
-
-### 数字 CMOS · 一条路径和一个比特
-
-| 路径延迟 | 6T SRAM |
-| --- | --- |
-| ![反相器驱动 NAND2，尺寸放大让前后两级延迟朝相反方向变化](docs/images/path.png) | ![六管单元的读操作及读静态噪声容限蝴蝶图](docs/images/sram.png) |
-| 在 **综合 → 一条能过时序的路径** 中加宽 NAND2。后级变快的同时，前级要驱动更大的负载。试着找到总延迟的最低点，再看建立和保持裕量。 | 在 **10 存储 → 6T SRAM** 中点提示中的 **访问管**，比较读稳定性和写入能力。读 SNM 图中的虚线正方形给出静态噪声容限。 |
-
-### 模拟 CMOS · 沿用同一个 OTA 工作点
-
-用 **Ctrl + K** 搜索 **同一颗 OTA**。从两级起点接入补偿电容，改变调零电阻，再从参考支路追踪尾电流。第 09、10、12 章在这个实验里共用设计参数。
-
-| 09 · 五管 OTA | 10 · Miller 补偿 |
-| --- | --- |
-| ![五管 OTA 在平衡输入下分配尾电流](docs/images/ota.png) | ![两级 OTA 的补偿支路，以及环路增益和相位裕度](docs/images/stability.png) |
-| 从平衡输入开始，沿着镜像支路看两股小信号电流如何在单端输出合并。 | 比较 **只接 Cc** 和 **Rz = 1/gₘ₂**。在该简化模型中，后一组参数把前馈零点推到无穷远。 |
-
-想连续走完这两条路线，可以跟着[三分钟实验指南](COSMOS-COURSES.md)逐步核对读数。
-
-## 课程地图
-
-| 板块 | 工作台与说明 |
-| --- | --- |
-| 数字 CMOS | [逻辑综合与开关级仿真](FOUNDATIONS.md) · [01 器件、05 反相器、06 开关与互连](DIGITAL-FRONT.md) · [07 组合逻辑与传输门](DIGITAL-LOGIC.md) · [08 时序、09 动态逻辑](DIGITAL-SEQ.md) · [10 存储、13 I/O、16 设计方法与综合实验](DIGITAL-MEMORY.md) |
-| 模拟 CMOS | [02 器件、03 放大器](FOUNDATIONS.md) · [04 差分、05 电流镜](COSMOS-04-08.md) · [06 频率、07 噪声、08 反馈](COSMOS-06-08.md) · [09 运放](ANALOG-09.md) · [10 稳定性](ANALOG-10.md) · [12 偏置与基准](ANALOG-12.md) |
-
-**模型边界**　各实验在给定的开关级、长沟道、线性化或简化动态模型下计算。先看工作区和近似条件，再解释数字。实际工艺、版图寄生和器件角需要结合工艺模型另行验证。实验参数、快照和撤销历史保存在当前会话内。
-
-## 开发与验证
-
-COSMOS 使用 React、TypeScript 和 Vite。电路与曲线用 SVG 绘制，Electron 提供桌面窗口。计算和显示分开，便于独立检查方程和交互。
-
-| 入口 | 用途 |
-| --- | --- |
-| [工作台接口](src/studio/API.md) · [章节导航](src/workspaces.ts) | 课程定义、参数状态、绘图、单位和跨章跳转 |
-| [数字电路](src/digital/) · [综合器](src/core/) | 器件、逻辑、时序、存储与晶体管拓扑 |
-| [器件](src/device/) · [放大器](src/amplifier/) · [差分](src/differential/) · [电流镜](src/mirror/) | 工作点、节点分析、低频增益和各支路电流 |
-| [频域引擎](src/spectral/) · [模拟设计接口](src/analog/API.md) | 复数响应、噪声积分、反馈、稳定性和基准 |
+界面使用 React、TypeScript 和 SVG。可以从[开场动画](src/components/Splash/)、[逻辑综合器](src/core/)、[放大器节点分析](src/amplifier/mna.ts)和[器件模型](src/device/physics.ts)读起。
 
 ```sh
 npm run typecheck
 npm test
 npm run standalone
-npm run test:course-ui
+npm run test:course-ui -- browser amplifier-browser device-browser
 ```
 
-浏览器回归使用 Playwright Core 和本机的 Chrome 或 Chromium。默认路径面向 Windows，其他安装位置可用环境变量 `COSMOS_BROWSER` 指定可执行文件。`COSMOS_QA_DIR` 可以指定测试结果目录。
+最后一条命令验证上面的三个工作台。去掉 `--` 及其后的参数即可运行全部界面测试。浏览器测试使用 Playwright Core，可通过 `COSMOS_BROWSER` 指定 Chrome 或 Chromium 的可执行文件路径。
 
-单独检查第 4–8 章的提示跳转和图例，先生成离线版，再执行以下命令。
-
-```sh
-npm run test:course-ui -- analog-ease-browser analog-plots
-```
+</details>
